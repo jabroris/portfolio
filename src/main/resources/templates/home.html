@@ -9,6 +9,9 @@
     <link rel="stylesheet" href="/css/portfolio.css">
 </head>
 <body>
+<h1 style="background:red;color:white">
+    DEBUG HOME TEMPLATE
+</h1>
 <!-- ===== RESUME SECTION ===== -->
 <div class="resume-wrapper">
     <div class="resume">
@@ -254,10 +257,12 @@
                     <span th:text="#{ui.link.kafkaEventsApi}">Kafka Events API</span>
                 </a>
             </div>
-            <div class="visit-counter">
-                Total Visits:
-                <span th:text="${visitCount}"></span>
-            </div>
+        </div>
+
+        <!-- VISIT COUNTER -->
+        <div class="demo-section links-section">
+            Total Visits:
+            <span th:text="${visitCount}"></span>
         </div>
     </div>
 </div>

@@ -39,12 +39,13 @@ class PageController(
             skillService.skillsGroupedByCategory()
         )
 
+        visitService.recordVisit("home")
+
         model.addAttribute(
             "visitCount",
             visitService.getVisitCount("home")
         )
 
-        visitService.recordVisit("home")
 
         return "home"
     }
