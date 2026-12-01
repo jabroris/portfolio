@@ -14,20 +14,22 @@ class SecurityConfig {
         http
             .csrf { it.disable() }
             .authorizeHttpRequests {
-//                it.requestMatchers(
-//                    "/",
-//                    "/api/**",
-//                    "/swagger-ui/**",
-//                    "/v3/api-docs/**",
-//                    "/actuator/**",
-//                    "/h2-console/**"
-//                ).permitAll()
 
-               it.anyRequest().permitAll()
+                it.requestMatchers(
+                    "/",
+                    "/api/**",
+                    "/swagger-ui/**",
+                    "/v3/api-docs/**",
+                    "/actuator/**"
+                ).permitAll()
+
+                it.requestMatchers("/admin/**")
+                    .hasRole("ADMIN")
+
+                it.anyRequest()
+                    .authenticated()
             }
-//            .headers {
-//                it.frameOptions { frame -> frame.disable() }
-//            }
+            .httpBasic {}
 
         return http.build()
     }
