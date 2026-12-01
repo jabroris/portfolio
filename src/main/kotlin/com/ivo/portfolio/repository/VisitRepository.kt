@@ -14,6 +14,8 @@ interface VisitRepository : JpaRepository<Visit, Long> {
         timestamp: LocalDateTime
     ): Boolean
 
+    fun existsByVisitorId(visitorId: String): Boolean
+
     @Query(
         """
     SELECT COUNT(DISTINCT v.visitorId)
