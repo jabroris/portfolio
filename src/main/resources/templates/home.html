@@ -153,8 +153,7 @@
             <p class="demo-desc">
                 <span th:text="#{ui.kafkaDemo.desc.1}">Publish messages to the</span> <code>portfolio-events</code>
                 <span th:text="#{ui.kafkaDemo.desc.2}">Kafka topic. Events are consumed by a</span>
-                <code>@KafkaListener</code> <span th:text="#{ui.kafkaDemo.desc.3}">and persisted to H2. Run</span>
-                <code>docker-compose up</code> <span th:text="#{ui.kafkaDemo.desc.4}">to enable Kafka.</span>
+                <code>@KafkaListener</code> <span th:text="#{ui.kafkaDemo.desc.3}">and persisted to H2.</span>
             </p>
             <div class="demo-controls">
                 <div class="search-row">
@@ -257,9 +256,16 @@
         </div>
 
         <!-- VISIT COUNTER -->
-        <div class="demo-section links-section">
-            Total Visits:
-            <span th:text="${visitCount}"></span>
+        <div class="demo-section">
+            <div class="visit-stat">
+                <span class="label">Total Visits:</span>
+                <span th:text="${visitCount}"></span>
+            </div>
+
+            <div class="visit-stat">
+                <span class="label">Unique Visitors:</span>
+                <span th:text="${uniqueVisitors}"></span>
+            </div>
         </div>
     </div>
 </div>
