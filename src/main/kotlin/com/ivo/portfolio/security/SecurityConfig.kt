@@ -20,6 +20,10 @@ class SecurityConfig {
 
                 it.requestMatchers(
                     "/",
+                    "/css/**",
+                    "/js/**",
+                    "/images/**",
+                    "/favicon.ico",
                     "/api/**",
                     "/swagger-ui/**",
                     "/v3/api-docs/**",
