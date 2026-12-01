@@ -1,7 +1,7 @@
 package com.ivo.portfolio.domain
 
-import jakarta.persistence.*
 import java.time.LocalDateTime
+import jakarta.persistence.*
 
 @Entity
 @Table(name = "visits")
@@ -12,6 +12,12 @@ data class Visit(
     val id: Long = 0,
 
     val page: String,
+
+    val ipAddress: String?,
+
+    val userAgent: String?,
+
+    val visitorId: String,
 
     val timestamp: LocalDateTime = LocalDateTime.now()
 )

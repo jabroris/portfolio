@@ -648,3 +648,14 @@ a:hover { text-decoration: underline; }
     .search-row { width: 100%; }
     .demo-input { min-width: unset; flex: 1; }
 }
+
+.visit-stat {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.label {
+    font-weight: 600;
+}
