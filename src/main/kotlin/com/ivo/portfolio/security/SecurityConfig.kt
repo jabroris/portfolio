@@ -19,6 +19,13 @@ class SecurityConfig {
             .authorizeHttpRequests {
 
                 it.requestMatchers(
+                    "/api/admin/stats",
+                    "/api/admin/visits",
+                    "/api/admin/**"
+                ).hasRole("ADMIN")
+
+
+                it.requestMatchers(
                     "/",
                     "/css/**",
                     "/js/**",
