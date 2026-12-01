@@ -19,11 +19,9 @@ class SecurityConfig {
             .authorizeHttpRequests {
 
                 it.requestMatchers(
-                    "/api/admin/stats",
-                    "/api/admin/visits",
-                    "/api/admin/**"
+                    "/api/admin/**",
+                    "/admin/**"
                 ).hasRole("ADMIN")
-
 
                 it.requestMatchers(
                     "/",
@@ -36,9 +34,6 @@ class SecurityConfig {
                     "/v3/api-docs/**",
                     "/actuator/**"
                 ).permitAll()
-
-                it.requestMatchers("/admin/**")
-                    .hasRole("ADMIN")
 
                 it.anyRequest()
                     .authenticated()
