@@ -29,6 +29,7 @@ class SecurityConfig {
                     "/js/**",
                     "/images/**",
                     "/favicon.ico",
+                    "/error",
                     "/api/**",
                     "/swagger-ui/**",
                     "/v3/api-docs/**",
