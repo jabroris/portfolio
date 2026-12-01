@@ -8,7 +8,7 @@ import java.time.LocalDateTime
 @Service
 class VisitService(
     private val visitRepository: VisitRepository,
-    private val emailService: EmailService
+    private val emailService: EmailService?
 ) {
 
     fun recordVisit(
@@ -48,7 +48,7 @@ class VisitService(
             )
 
         if (firstEverVisit) {
-            emailService.sendVisitorNotification(
+            emailService?.sendVisitorNotification(
                 visit
             )
         }
