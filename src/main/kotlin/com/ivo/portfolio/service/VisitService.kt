@@ -7,8 +7,10 @@ import java.time.LocalDateTime
 
 @Service
 class VisitService(
-    private val visitRepository: VisitRepository
+    private val visitRepository: VisitRepository,
+    private val emailService: EmailService?
 ) {
+
     fun recordVisit(
         page: String,
         visitorId: String,
@@ -16,7 +18,13 @@ class VisitService(
         userAgent: String?
     ) {
 
-        val oneHourAgo = LocalDateTime.now().minusHours(1)
+        val firstEverVisit =
+            !visitRepository.existsByVisitorId(
+                visitorId
+            )
+
+        val oneHourAgo =
+            LocalDateTime.now().minusHours(1)
 
         val alreadyRecorded =
             visitRepository.existsByVisitorIdAndPageAndTimestampAfter(
@@ -29,14 +37,21 @@ class VisitService(
             return
         }
 
-        visitRepository.save(
-            Visit(
-                page = page,
-                visitorId = visitorId,
-                ipAddress = ipAddress,
-                userAgent = userAgent
+        val visit =
+            visitRepository.save(
+                Visit(
+                    page = page,
+                    visitorId = visitorId,
+                    ipAddress = ipAddress,
+                    userAgent = userAgent
+                )
             )
-        )
+
+        if (firstEverVisit) {
+            emailService?.sendVisitorNotification(
+                visit
+            )
+        }
     }
 
     fun getVisitCount(page: String): Long {
@@ -45,6 +60,7 @@ class VisitService(
 
     fun getUniqueVisitorCount(
         page: String
-    ): Long =
-        visitRepository.countUniqueVisitors(page)
+    ): Long {
+        return visitRepository.countUniqueVisitors(page)
+    }
 }

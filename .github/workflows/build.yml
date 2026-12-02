@@ -78,4 +78,4 @@ jobs:
             --platform=managed \
             --region=europe-west1 \
             --allow-unauthenticated \
-            --set-env-vars=SPRING_PROFILES_ACTIVE=gcp
+            --set-env-vars=SPRING_PROFILES_ACTIVE=gcp,EMAIL_PASSWORD=${{ secrets.EMAIL_PASSWORD }}
